@@ -1,0 +1,27 @@
+beltei_faculty_id,proposed_faculty,name_en,reported_years,source_type,source_url,review_note
+1,Business Administration,General Management,4,Program directory,https://app.bamnang.com/university/major/biu-business-administration-in-general-management,
+1,Business Administration,International Business,4,Program directory,https://app.bamnang.com/university/major/biu-business-administration-in-international-business,
+1,Business Administration,Entrepreneurship and Innovation,4,Program directory,https://app.bamnang.com/university/major/biu-business-administration-in-entrepreneurships-and-innovation,English label normalized
+1,Business Administration,Accounting,4,Program directory,https://app.bamnang.com/university/major/biu-business-administration-in-accounting,
+1,Business Administration,Marketing,,Secondary program list,https://studyabroadaide.com/institutions/beltei-international-university/,Confirm current title and duration
+2,Finance and Banking,Finance and Banking,4,Program directory,https://app.bamnang.com/university/major/biu-finance-and-banking,
+2,Finance and Banking,Financial Technology,4,Program directory,https://app.bamnang.com/university/major/biu-finance-and-banking-in-financial-technology,
+3,Economics,Economics,4,Program directory,https://app.bamnang.com/university/major/biu-economics,
+3,Economics,Digital Economy,4,Program directory,https://app.bamnang.com/university/major/biu-digital-economy,
+3,Economics,Economic Development,,Secondary program list,https://studyabroadaide.com/institutions/beltei-international-university/,Confirm current title and duration
+4,Law,Private Law,4,Program directory,https://app.bamnang.com/university/major/biu-private-law,
+4,Law,Public Administration,4,Program directory,https://app.bamnang.com/university/major/biu-public-administration,Confirm faculty grouping
+6,Tourism and Hospitality,Tourism Management,,Secondary program list,https://studyabroadaide.com/institutions/beltei-international-university/,Confirm current title and duration
+6,Tourism and Hospitality,Hotel Management,,Secondary program list,https://studyabroadaide.com/institutions/beltei-international-university/,Confirm current title and duration
+7,Information Technology and Science,Computer Networking and Cybersecurity,4,Program directory,https://app.bamnang.com/university/major/biu-computer-networking-and-cybersecurity,
+7,Information Technology and Science,Software Engineering,,Secondary program list,https://studyabroadaide.com/institutions/beltei-international-university/,Confirm faculty grouping and duration
+8,Digital Technology and Telecommunication,Digital Technology,4,Program directory,https://app.bamnang.com/university/major/biu-digital-technology,
+9,Engineering,Civil Engineering,,Secondary program list,https://studyabroadaide.com/institutions/beltei-international-university/,Confirm current title and duration
+10,Architecture,Architecture and Urbanism,4,Program directory,https://app.bamnang.com/university/major/biu-architecture-and-urbanism,Confirm duration with BELTEI before import
+10,Architecture,Interior Design,4,Program directory,https://app.bamnang.com/university/major/biu-interior-design,
+11,International Relations,International Affairs and Negotiation,4,Program directory,https://app.bamnang.com/university/major/biu-international-affairs-and-negotiation,
+12,Civil Aviation,Airline Management,4,Program directory,https://app.bamnang.com/university/major/biu-airline-management,
+12,Civil Aviation,Aviation Management,4,Program directory,https://app.bamnang.com/university/major/biu-aviation-management,
+13,Chinese Language,Teaching Chinese to Speakers of Other Languages,,BELTEI 2024–2025 poster,https://beltei.edu.kh/asset/img/university/app/F.ChineseIntakedone.jpg,Confirm current offering and duration
+13,Chinese Language,Chinese for Communication,,BELTEI 2024–2025 poster,https://beltei.edu.kh/asset/img/university/app/F.ChineseIntakedone.jpg,Confirm current offering and duration
+13,Chinese Language,Chinese for Translation and Interpretation,,BELTEI 2024–2025 poster,https://beltei.edu.kh/asset/img/university/app/F.ChineseIntakedone.jpg,Confirm current offering and duration

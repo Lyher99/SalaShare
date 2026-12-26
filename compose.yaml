@@ -1,0 +1,137 @@
+name: salashare
+
+x-application: &application
+  image: salashare-app:local
+  pull_policy: never
+  env_file: ${SALASHARE_RUNTIME_ENV:-.env.docker}
+  volumes:
+    - uploads:/var/www/html/storage/app/private
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-salashare}
+      MYSQL_USER: ${DB_USERNAME:-salashare}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.docker}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: pgsty/minio:latest
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-salashare}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env.docker}
+    ports:
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  minio-init:
+    image: pgsty/mc:latest
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-salashare}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env.docker}
+      AWS_BUCKET: ${AWS_BUCKET:-salashare}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc mb --ignore-existing "local/$$AWS_BUCKET"
+        mc anonymous set none "local/$$AWS_BUCKET"
+    depends_on:
+      minio:
+        condition: service_healthy
+
+  migrate:
+    <<: *application
+    command: ["php", "artisan", "migrate", "--force"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  app:
+    <<: *application
+    restart: unless-stopped
+    build:
+      context: .
+      target: app
+    depends_on: &ready
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  queue:
+    <<: *application
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=180"]
+    restart: unless-stopped
+    stop_grace_period: 190s
+    depends_on: *ready
+
+  scheduler:
+    <<: *application
+    command: ["php", "artisan", "schedule:work"]
+    restart: unless-stopped
+    depends_on: *ready
+
+  nginx:
+    image: salashare-nginx:local
+    restart: unless-stopped
+    build:
+      context: .
+      target: nginx
+    ports:
+      - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-8000}:80"
+    volumes:
+      - uploads:/srv/uploads:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/up"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  database:
+  redis-data:
+  uploads:
+  minio-data:

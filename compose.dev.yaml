@@ -1,0 +1,25 @@
+x-dev-volumes: &dev-volumes
+  - uploads:/var/www/html/storage/app/private
+  - ./app:/var/www/html/app
+  - ./bootstrap:/var/www/html/bootstrap
+  - ./config:/var/www/html/config
+  - ./database:/var/www/html/database
+  - ./lang:/var/www/html/lang
+  - ./resources:/var/www/html/resources
+  - ./routes:/var/www/html/routes
+  - ./public/build:/var/www/html/public/build
+
+services:
+  app:
+    volumes: *dev-volumes
+
+  queue:
+    volumes: *dev-volumes
+
+  scheduler:
+    volumes: *dev-volumes
+
+  nginx:
+    volumes:
+      - uploads:/srv/uploads:ro
+      - ./public/build:/var/www/html/public/build:ro
